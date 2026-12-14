@@ -162,6 +162,7 @@ class ConfirmationWorkflowTests(unittest.TestCase):
         page = self.client.get("/")
         self.assertEqual(page.status_code, 200)
         self.assertIn(b"TaskPilot AI", page.data)
+        self.assertIn(b"window.APP_CSRF_TOKEN", page.data)
         self.assertIn(b"/styles.css", page.data)
         self.assertIn(b"/app.js", page.data)
         css = self.client.get("/styles.css")
@@ -170,6 +171,12 @@ class ConfirmationWorkflowTests(unittest.TestCase):
         self.addCleanup(script.close)
         self.assertEqual(css.mimetype, "text/css")
         self.assertEqual(script.mimetype, "text/javascript")
+
+    def test_static_root_entry_redirects_to_pages_demo(self):
+        with open(os.path.join(app.root_path, "index.html"), encoding="utf-8") as page:
+            content = page.read()
+        self.assertIn('content="0;url=docs/"', content)
+        self.assertIn('base.pathname += "docs/"', content)
 
     def test_github_pages_demo_files_are_served(self):
         page = self.client.get("/demo/")

@@ -383,7 +383,7 @@ def execute_action(conn, action):
 
 @app.get("/")
 def index():
-    return render_template("index.html", csrf_token=csrf_token())
+    return render_template("app.html", csrf_token=csrf_token())
 
 
 @app.get("/styles.css")

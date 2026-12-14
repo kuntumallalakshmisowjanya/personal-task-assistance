@@ -3,94 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="TaskPilot AI — Your Personal Assistant for Smarter Planning.">
+  <meta http-equiv="refresh" content="0;url=docs/">
   <title>TaskPilot AI — Your Personal Assistant for Smarter Planning</title>
-  <link rel="stylesheet" href="{{ url_for('styles_css') }}">
-  <script>window.APP_CSRF_TOKEN = {{ csrf_token|tojson }};</script>
-  <script defer src="{{ url_for('app_js') }}"></script>
 </head>
 <body>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <section id="auth-screen" class="auth-screen">
-    <div class="auth-art">
-      <a class="brand brand-light" href="#"><span class="brand-mark">T</span> TaskPilot <span class="brand-ai">AI</span></a>
-      <div class="auth-art-copy">
-        <span class="eyebrow">YOUR PERSONAL ASSISTANT FOR SMARTER PLANNING</span>
-        <h1>Make room for<br>what matters.</h1>
-        <p>Your plans, priorities, and next great idea — all in one calm place.</p>
-        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-        <div class="art-note"><span class="note-check">✓</span><span><b>One thing at a time</b><small>Your day is coming together</small></span><span class="note-spark">✦</span></div>
-      </div>
-      <div class="auth-foot">Your Personal Assistant for Smarter Planning.</div>
-    </div>
-    <div class="auth-panel">
-      <div class="auth-form-wrap">
-        <div class="mobile-brand brand"><span class="brand-mark">T</span> TaskPilot <span class="brand-ai">AI</span></div>
-        <span class="eyebrow">WELCOME TO TASKPILOT AI</span>
-        <h2 id="auth-title">Welcome back</h2>
-        <p id="auth-subtitle" class="muted">Pick up where you left off.</p>
-        <form id="auth-form">
-          <label id="name-field" class="form-field hidden">Your name<input name="name" autocomplete="name" maxlength="80"></label>
-          <label class="form-field">Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-          <label class="form-field">Password<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
-          <button class="button button-primary button-wide" type="submit" id="auth-submit">Sign in <span>→</span></button>
-        </form>
-        <p class="auth-toggle"><span id="auth-toggle-label">New to TaskPilot AI?</span> <button type="button" class="text-button" id="auth-toggle">Create an account</button></p>
-        <button type="button" class="demo-link" id="demo-login">Explore with the demo account <span>↗</span></button>
-      </div>
-      <div class="auth-footer">Your personal space is private and secure.</div>
-    </div>
-  </section>
-
-  <div id="application" class="app-shell hidden">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" data-view="dashboard"><span class="brand-mark">T</span> TaskPilot <span class="brand-ai">AI</span></a>
-      <div class="workspace-label">WORKSPACE</div>
-      <nav class="main-nav" aria-label="Main navigation">
-        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">◫</span> Overview</button>
-        <button class="nav-link" data-view="tasks"><span class="nav-icon">☷</span> My tasks <span class="nav-count" id="nav-pending">0</span></button>
-        <button class="nav-link" data-view="calendar"><span class="nav-icon">▦</span> Calendar</button>
-        <button class="nav-link" data-view="assistant"><span class="nav-icon">✳</span> AI assistant <span class="nav-new">AI</span></button>
-        <button class="nav-link" data-view="completed"><span class="nav-icon">✓</span> Completed</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="sidebar-tip"><span class="tip-icon">✦</span><b>A gentle reminder</b><p>Progress is a collection of small steps. You’re doing great.</p></div>
-        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span> Settings</button>
-        <button class="profile-button" id="profile-button"><span class="avatar" id="avatar">A</span><span class="profile-text"><b id="profile-name">Alex Morgan</b><small>Personal workspace</small></span><span class="profile-menu">···</span></button>
-      </div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
-        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="page-crumb">Overview</strong></div>
-        <div class="top-actions">
-          <div class="date-label" id="header-date"></div>
-          <button class="icon-button theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
-          <button class="avatar top-avatar" id="top-avatar" title="Account"></button>
-        </div>
-      </header>
-      <div id="page-content" class="page-content">
-        <section class="view-panel active" id="view-dashboard"></section>
-        <section class="view-panel" id="view-tasks"></section>
-        <section class="view-panel" id="view-calendar"></section>
-        <section class="view-panel" id="view-assistant"></section>
-        <section class="view-panel" id="view-completed"></section>
-        <section class="view-panel" id="view-settings"></section>
-      </div>
-    </main>
-  </div>
-
-  <div class="modal-backdrop hidden" id="modal-backdrop">
-    <section class="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
-      <div class="modal-symbol" id="modal-symbol">✦</div>
-      <span class="eyebrow">REVIEW BEFORE SAVING</span>
-      <h2 id="modal-title">Confirm this change</h2>
-      <p class="muted" id="modal-subtitle">Nothing will change until you confirm.</p>
-      <div id="modal-details" class="proposal-details"></div>
-      <div class="modal-actions"><button class="button button-quiet" id="modal-cancel">Cancel</button><button class="button button-primary" id="modal-confirm">Confirm change <span>→</span></button></div>
-    </section>
-  </div>
+  <p>Opening the TaskPilot AI demo…</p>
+  <p><a href="docs/">If you are not redirected, open the TaskPilot AI demo.</a></p>
+  <script>
+    const base = new URL(window.location.href);
+    if (!base.pathname.endsWith("/")) base.pathname += "/";
+    base.pathname += "docs/";
+    window.location.replace(base.href);
+  </script>
 </body>
 </html>
