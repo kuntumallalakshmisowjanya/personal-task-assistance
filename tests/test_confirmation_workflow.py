@@ -171,6 +171,18 @@ class ConfirmationWorkflowTests(unittest.TestCase):
         self.assertEqual(css.mimetype, "text/css")
         self.assertEqual(script.mimetype, "text/javascript")
 
+    def test_github_pages_demo_files_are_served(self):
+        page = self.client.get("/demo/")
+        self.addCleanup(page.close)
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"GitHub Pages demo", page.data)
+        css = self.client.get("/demo/pages.css")
+        self.addCleanup(css.close)
+        self.assertEqual(css.mimetype, "text/css")
+        script = self.client.get("/demo/pages.js")
+        self.addCleanup(script.close)
+        self.assertEqual(script.mimetype, "text/javascript")
+
     def test_demo_seed_can_be_disabled_for_public_deployment(self):
         previous_path = db.DATABASE_PATH
         try:

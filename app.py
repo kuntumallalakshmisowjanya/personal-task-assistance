@@ -396,6 +396,17 @@ def app_js():
     return send_from_directory(app.root_path, "app.js", mimetype="text/javascript")
 
 
+@app.get("/demo")
+@app.get("/demo/")
+def pages_demo():
+    return send_from_directory(os.path.join(app.root_path, "docs"), "index.html")
+
+
+@app.get("/demo/<path:filename>")
+def pages_demo_assets(filename):
+    return send_from_directory(os.path.join(app.root_path, "docs"), filename)
+
+
 @app.get("/api/me")
 @login_required
 def me():

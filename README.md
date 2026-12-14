@@ -97,6 +97,8 @@ app.js                 Browser UI and API interactions
 styles.css             Responsive light/dark visual system
 deploy/aws/            AWS Lightsail Ubuntu provisioning script
 render.yaml            Render Blueprint for GitHub-connected deployment
+.github/workflows/     GitHub Pages deployment workflow
+docs/                  GitHub Pages browser-only demo
 requirements.txt       Runtime dependencies
 .env.example           Environment variable template
 ```
@@ -112,6 +114,12 @@ GitHub stores the source code; Render runs the Flask backend and database-backed
 5. To enable Gemini, add `GEMINI_API_KEY` under the service’s Environment settings in Render. For Google Calendar, add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REDIRECT_URI=https://YOUR-SERVICE.onrender.com/api/calendar/google/callback`, then register that exact callback URL in Google Cloud Console.
 
 The SQLite database is stored on the persistent disk at `/var/data/tasks.db`. Keep the disk attached when updating or redeploying the service. Back it up before changing plans, disk settings, or deleting the Render service. Review Render’s current plan and disk pricing before deployment.
+
+### GitHub Pages static demo
+
+GitHub Pages hosts only static files. This project’s Flask backend, SQLite database, user accounts, Gemini assistant, and Google Calendar integrations cannot run on Pages. A separate browser-only demo is provided in `docs/`; its sample tasks, events, and conversations are saved only in the visitor’s browser.
+
+To publish it, open the repository’s **Settings → Pages**, choose **GitHub Actions** as the deployment source, and push to `main` or run **Deploy TaskPilot AI demo to GitHub Pages** from the Actions tab. GitHub displays the published URL in **Settings → Pages** and in the workflow deployment environment. The expected project URL is `https://kuntumallalakshmisowjanya.github.io/personal-task-assistance/`.
 
 ## Deployment notes
 
