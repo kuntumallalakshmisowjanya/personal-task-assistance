@@ -172,11 +172,14 @@ class ConfirmationWorkflowTests(unittest.TestCase):
         self.assertEqual(css.mimetype, "text/css")
         self.assertEqual(script.mimetype, "text/javascript")
 
-    def test_static_root_entry_redirects_to_pages_demo(self):
+    def test_static_root_entry_loads_standalone_pages_app(self):
         with open(os.path.join(app.root_path, "index.html"), encoding="utf-8") as page:
             content = page.read()
-        self.assertIn('content="0;url=docs/"', content)
-        self.assertIn('base.pathname += "docs/"', content)
+        self.assertIn('href="pages.css"', content)
+        self.assertIn('src="pages.js"', content)
+        self.assertIn("GitHub Pages demo", content)
+        self.assertTrue(os.path.isfile(os.path.join(app.root_path, "pages.css")))
+        self.assertTrue(os.path.isfile(os.path.join(app.root_path, "pages.js")))
 
     def test_github_pages_demo_files_are_served(self):
         page = self.client.get("/demo/")

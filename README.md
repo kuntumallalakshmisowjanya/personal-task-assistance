@@ -92,7 +92,9 @@ Pending actions expire after 30 minutes. Records and actions are scoped to the a
 ```text
 app.py                 Flask routes, validation, assistant, OAuth and confirmation workflow
 db.py                  SQLite schema, connection helper and demo seed data
-index.html             GitHub Pages redirect to the browser-only demo
+index.html             Standalone GitHub Pages browser-only app
+pages.css              Styles for the GitHub Pages app
+pages.js               Browser-only interactions and local storage
 app.html               Flask application shell and sign-in view
 app.js                 Browser UI and API interactions
 styles.css             Responsive light/dark visual system

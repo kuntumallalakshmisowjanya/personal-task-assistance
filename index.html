@@ -3,18 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
   <meta name="description" content="TaskPilot AI — Your Personal Assistant for Smarter Planning.">
-  <meta http-equiv="refresh" content="0;url=docs/">
   <title>TaskPilot AI — Your Personal Assistant for Smarter Planning</title>
+  <link rel="stylesheet" href="pages.css">
+  <script defer src="pages.js"></script>
 </head>
 <body>
-  <p>Opening the TaskPilot AI demo…</p>
-  <p><a href="docs/">If you are not redirected, open the TaskPilot AI demo.</a></p>
-  <script>
-    const base = new URL(window.location.href);
-    if (!base.pathname.endsWith("/")) base.pathname += "/";
-    base.pathname += "docs/";
-    window.location.replace(base.href);
-  </script>
+  <div class="demo-banner" id="demo-banner"><span>GitHub Pages demo</span> This version stores tasks in this browser only. Flask, AI, and calendar integrations are not connected. <button id="dismiss-banner" aria-label="Dismiss notice">×</button></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="dashboard"><span class="brand-mark">T</span> TaskPilot <span class="brand-ai">AI</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-link" data-view="tasks"><span class="nav-icon">☷</span> My tasks <span class="nav-count" id="nav-count">0</span></button>
+        <button class="nav-link" data-view="calendar"><span class="nav-icon">▦</span> Calendar</button>
+        <button class="nav-link" data-view="assistant"><span class="nav-icon">✳</span> AI assistant <span class="nav-new">DEMO</span></button>
+        <button class="nav-link" data-view="completed"><span class="nav-icon">✓</span> Completed</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span>✦</span> <b>One step at a time</b><p>Small steps add up. You’re doing great.</p></div>
+        <button class="nav-link" data-view="settings"><span class="nav-icon">⚙</span> About this demo</button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs">TaskPilot AI <b>/</b> <strong id="page-title">Overview</strong></div>
+        <button class="icon-button" id="theme-toggle" aria-label="Toggle dark mode">☾</button>
+      </header>
+      <div class="page-content">
+        <section class="view-panel active" id="view-dashboard"></section>
+        <section class="view-panel" id="view-tasks"></section>
+        <section class="view-panel" id="view-calendar"></section>
+        <section class="view-panel" id="view-assistant"></section>
+        <section class="view-panel" id="view-completed"></section>
+        <section class="view-panel" id="view-settings"></section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div class="modal-symbol">✦</div><span class="eyebrow">REVIEW BEFORE SAVING</span>
+      <h2 id="modal-title">Confirm this change</h2>
+      <p class="muted" id="modal-subtitle">Nothing will change until you confirm.</p>
+      <div id="modal-details" class="proposal-details"></div>
+      <div class="modal-actions"><button class="button button-quiet" id="modal-cancel">Cancel</button><button class="button button-primary" id="modal-confirm">Confirm change →</button></div>
+    </section>
+  </div>
 </body>
 </html>
