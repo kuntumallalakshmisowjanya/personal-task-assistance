@@ -73,7 +73,8 @@ def init_db():
             """
         )
         conn.commit()
-    seed_demo_user()
+    if os.environ.get("SEED_DEMO_DATA", "true").lower() == "true":
+        seed_demo_user()
 
 
 @contextmanager

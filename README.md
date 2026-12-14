@@ -95,6 +95,7 @@ db.py                  SQLite schema, connection helper and demo seed data
 index.html             Application shell and sign-in view
 app.js                 Browser UI and API interactions
 styles.css             Responsive light/dark visual system
+deploy/aws/            AWS Lightsail Ubuntu provisioning script
 requirements.txt       Runtime dependencies
 .env.example           Environment variable template
 ```
@@ -102,6 +103,38 @@ requirements.txt       Runtime dependencies
 ## Deployment notes
 
 The app is WSGI-compatible (`app:app`) and can be deployed behind an AWS load balancer with a production WSGI server. For multiple instances, use shared durable storage for SQLite only if the deployment topology supports SQLite locking; otherwise migrate the database to a managed relational service before scaling horizontally. Configure TLS, a stable secret key, secure cookies, a durable database path, backups, and OAuth redirect URLs for the deployed hostname. Do not commit `.env` or database files.
+
+### AWS Lightsail single-instance deployment
+
+The supplied setup script deploys the current public `main` branch to an Ubuntu Lightsail instance. It uses Nginx and Waitress, keeps SQLite data in `/var/lib/taskpilot/tasks.db`, and disables the public demo account. It is intended for a small, single-instance deployment; make Lightsail snapshots and do not scale this SQLite setup horizontally.
+
+1. Create an Ubuntu 24.04 Lightsail instance and choose a plan after reviewing current AWS pricing for your region. Add a Lightsail static IP and attach it to the instance. Register a domain and point its DNS A record at that static IP.
+2. In the Lightsail networking tab, allow inbound TCP ports 22 (SSH, restrict the source to your IP if possible), 80 (HTTP), and 443 (HTTPS).
+3. Connect to the instance over SSH, then run:
+
+   ```bash
+   sudo apt-get update
+   sudo apt-get install -y git
+   git clone --branch main https://github.com/kuntumallalakshmisowjanya/personal-task-assistance.git
+   cd personal-task-assistance
+   sudo bash deploy/aws/setup-lightsail-ubuntu.sh your-domain.example
+   ```
+
+4. After DNS has propagated, enable TLS: `sudo certbot --nginx --redirect -d your-domain.example`. The setup enables secure cookies, so sign-in is intended to be used over HTTPS; do not create or use accounts over plain HTTP. The deployment sets `SEED_DEMO_DATA=false`, so it will not create the shared demo login.
+5. To enable Gemini, edit `/etc/taskpilot/taskpilot.env` on the instance, set `GEMINI_API_KEY`, then run `sudo systemctl restart taskpilot`. Never commit API keys.
+6. For Google Calendar, set `GOOGLE_REDIRECT_URI=https://your-domain.example/api/calendar/google/callback` in `/etc/taskpilot/taskpilot.env`, restart TaskPilot, and register that exact HTTPS redirect URI in Google Cloud Console.
+
+To deploy an update, SSH into the instance and run:
+
+```bash
+cd /opt/taskpilot
+sudo -u taskpilot git pull --ff-only
+sudo -u taskpilot .venv/bin/pip install -r requirements.txt
+sudo systemctl restart taskpilot
+sudo systemctl status taskpilot --no-pager
+```
+
+The database and application secrets are outside the Git checkout and survive code updates. Back up `/var/lib/taskpilot` and `/etc/taskpilot/taskpilot.env` securely. The instance and any snapshots incur AWS charges; check current pricing and set a budget alert in AWS before provisioning.
 
 ## Tests
 

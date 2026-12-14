@@ -1,6 +1,7 @@
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import db
 from app import app, credential_cipher, local_assistant_reply
@@ -169,6 +170,18 @@ class ConfirmationWorkflowTests(unittest.TestCase):
         self.addCleanup(script.close)
         self.assertEqual(css.mimetype, "text/css")
         self.assertEqual(script.mimetype, "text/javascript")
+
+    def test_demo_seed_can_be_disabled_for_public_deployment(self):
+        previous_path = db.DATABASE_PATH
+        try:
+            with tempfile.TemporaryDirectory() as temp_dir:
+                db.DATABASE_PATH = os.path.join(temp_dir, "production.db")
+                with patch.dict(os.environ, {"SEED_DEMO_DATA": "false"}):
+                    db.init_db()
+                with db.connection() as conn:
+                    self.assertEqual(conn.execute("SELECT COUNT(*) FROM users").fetchone()[0], 0)
+        finally:
+            db.DATABASE_PATH = previous_path
 
 
 if __name__ == "__main__":
