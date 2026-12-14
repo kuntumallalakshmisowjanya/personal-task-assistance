@@ -13,7 +13,7 @@ from functools import wraps
 import requests
 from cryptography.fernet import Fernet, InvalidToken
 from dotenv import load_dotenv
-from flask import Flask, jsonify, redirect, render_template, request, session, url_for
+from flask import Flask, jsonify, redirect, render_template, request, send_from_directory, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from db import connection, init_db, json_dump, row_dict, utc_now
@@ -22,7 +22,7 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-app = Flask(__name__, static_folder="static", template_folder="templates")
+app = Flask(__name__, static_folder=None, template_folder=".")
 app.config.update(
     SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
     SESSION_COOKIE_HTTPONLY=True,
@@ -382,6 +382,16 @@ def execute_action(conn, action):
 @app.get("/")
 def index():
     return render_template("index.html", csrf_token=csrf_token())
+
+
+@app.get("/styles.css")
+def styles_css():
+    return send_from_directory(app.root_path, "styles.css", mimetype="text/css")
+
+
+@app.get("/app.js")
+def app_js():
+    return send_from_directory(app.root_path, "app.js", mimetype="text/javascript")
 
 
 @app.get("/api/me")

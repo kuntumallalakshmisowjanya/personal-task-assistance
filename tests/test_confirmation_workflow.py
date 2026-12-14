@@ -157,6 +157,19 @@ class ConfirmationWorkflowTests(unittest.TestCase):
         self.assertNotEqual(encrypted, secret)
         self.assertEqual(credential_cipher().decrypt(encrypted), secret)
 
+    def test_root_frontend_files_are_served(self):
+        page = self.client.get("/")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"TaskPilot AI", page.data)
+        self.assertIn(b"/styles.css", page.data)
+        self.assertIn(b"/app.js", page.data)
+        css = self.client.get("/styles.css")
+        script = self.client.get("/app.js")
+        self.addCleanup(css.close)
+        self.addCleanup(script.close)
+        self.assertEqual(css.mimetype, "text/css")
+        self.assertEqual(script.mimetype, "text/javascript")
+
 
 if __name__ == "__main__":
     unittest.main()

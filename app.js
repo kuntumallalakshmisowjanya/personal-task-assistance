@@ -1,6 +1,6 @@
 const state = {
   user: null, tasks: [], events: [], pendingActions: [], dashboard: {},
-  view: 'dashboard', theme: localStorage.getItem('daylight-theme') || 'light',
+  view: 'dashboard', theme: localStorage.getItem('taskpilot-theme') || 'light',
   authMode: 'login', calendarMode: 'month', calendarDate: new Date(),
   googleConnected: false, googleConfigured: false, activeProposal: null,
 };
@@ -502,7 +502,7 @@ $('#modal-confirm').addEventListener('click', async () => {
   finally { $('#modal-confirm').disabled = false; }
 });
 
-function chatHistoryKey() { return `daylight-chat-${state.user.id}`; }
+function chatHistoryKey() { return `taskpilot-chat-${state.user.id}`; }
 function getChatHistory() {
   try {
     const history = JSON.parse(localStorage.getItem(chatHistoryKey()) || '[]');
@@ -644,7 +644,7 @@ async function disconnectGoogle() {
 
 function toggleTheme() {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('daylight-theme', state.theme);
+  localStorage.setItem('taskpilot-theme', state.theme);
   document.body.classList.toggle('dark', state.theme === 'dark');
   renderSettings();
 }

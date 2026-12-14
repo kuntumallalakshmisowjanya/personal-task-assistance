@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7fb">
   <title>TaskPilot AI — Your Personal Assistant for Smarter Planning</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('styles_css') }}">
   <script>window.APP_CSRF_TOKEN = {{ csrf_token|tojson }};</script>
-  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  <script defer src="{{ url_for('app_js') }}"></script>
 </head>
 <body>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
