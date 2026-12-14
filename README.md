@@ -96,9 +96,22 @@ index.html             Application shell and sign-in view
 app.js                 Browser UI and API interactions
 styles.css             Responsive light/dark visual system
 deploy/aws/            AWS Lightsail Ubuntu provisioning script
+render.yaml            Render Blueprint for GitHub-connected deployment
 requirements.txt       Runtime dependencies
 .env.example           Environment variable template
 ```
+
+### Deploy from GitHub with Render
+
+GitHub stores the source code; Render runs the Flask backend and database-backed app. To deploy:
+
+1. Sign in to [Render](https://render.com/) and connect your GitHub account if prompted.
+2. Select **New → Blueprint**, then choose `kuntumallalakshmisowjanya/personal-task-assistance`.
+3. Review the services and charges before confirming. The Blueprint uses a Starter web service plus a 1 GB persistent disk because SQLite data must survive restarts and deployments.
+4. Deploy the Blueprint. Render builds from `requirements.txt`, generates a private `SECRET_KEY`, disables demo data, and provides an HTTPS URL when the service is ready.
+5. To enable Gemini, add `GEMINI_API_KEY` under the service’s Environment settings in Render. For Google Calendar, add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REDIRECT_URI=https://YOUR-SERVICE.onrender.com/api/calendar/google/callback`, then register that exact callback URL in Google Cloud Console.
+
+The SQLite database is stored on the persistent disk at `/var/data/tasks.db`. Keep the disk attached when updating or redeploying the service. Back it up before changing plans, disk settings, or deleting the Render service. Review Render’s current plan and disk pricing before deployment.
 
 ## Deployment notes
 
