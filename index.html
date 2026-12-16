@@ -10,6 +10,35 @@
   <script defer src="pages.js"></script>
 </head>
 <body>
+  <section class="pages-auth-screen" id="auth-screen" aria-labelledby="auth-title">
+    <div class="pages-auth-art">
+      <a class="pages-auth-brand" href="#"><span class="brand-mark">T</span> TaskPilot <span class="brand-ai">AI</span></a>
+      <div class="pages-auth-copy">
+        <span class="eyebrow">YOUR PERSONAL ASSISTANT FOR SMARTER PLANNING</span>
+        <h1>Make room for<br>what matters.</h1>
+        <p>Your plans, priorities, and next great idea — all in one calm place.</p>
+        <div class="pages-auth-note"><span>✓</span><div><b>One thing at a time</b><small>Your day is coming together</small></div><strong>✦</strong></div>
+      </div>
+      <div class="pages-auth-foot">Your Personal Assistant for Smarter Planning.</div>
+    </div>
+    <div class="pages-auth-panel">
+      <div class="pages-auth-form-wrap">
+        <span class="eyebrow">WELCOME TO TASKPILOT AI</span>
+        <h2 id="auth-title">Welcome back</h2>
+        <p class="muted">Pick up where you left off.</p>
+        <div class="pages-auth-warning" role="note">Static GitHub Pages preview: real sign-in is unavailable. Do not enter real credentials; use the hosted Flask app for account login.</div>
+        <form id="preview-login" autocomplete="off">
+          <label class="pages-form-field">Email address<input type="email" placeholder="you@example.com" autocomplete="off" required></label>
+          <label class="pages-form-field">Password<input id="preview-password" type="password" placeholder="Password" autocomplete="off" required></label>
+          <button class="button button-primary pages-auth-submit" type="submit">Sign in <span>→</span></button>
+        </form>
+        <p class="pages-auth-message" id="auth-message" role="status" aria-live="polite"></p>
+        <button class="button button-quiet pages-auth-demo" id="enter-demo" type="button">Continue to browser demo <span>↗</span></button>
+      </div>
+      <div class="pages-auth-footer">This static preview does not authenticate users or save login details.</div>
+    </div>
+  </section>
+  <div id="demo-content" class="hidden">
   <div class="demo-banner" id="demo-banner"><span>GitHub Pages demo</span> This version stores tasks in this browser only. Flask, AI, and calendar integrations are not connected. <button id="dismiss-banner" aria-label="Dismiss notice">×</button></div>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
@@ -53,6 +82,7 @@
       <div id="modal-details" class="proposal-details"></div>
       <div class="modal-actions"><button class="button button-quiet" id="modal-cancel">Cancel</button><button class="button button-primary" id="modal-confirm">Confirm change →</button></div>
     </section>
+  </div>
   </div>
 </body>
 </html>
