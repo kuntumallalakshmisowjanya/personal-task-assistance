@@ -120,7 +120,7 @@ The SQLite database is stored on the persistent disk at `/var/data/tasks.db`. Ke
 
 ### GitHub Pages static demo
 
-GitHub Pages hosts only static files. This project’s Flask backend, SQLite database, user accounts, Gemini assistant, and Google Calendar integrations cannot run on Pages. A separate browser-only demo is provided in `docs/`; its sample tasks, events, and conversations are saved only in the visitor’s browser.
+GitHub Pages hosts only static files. This project’s Flask backend, SQLite database, user accounts, Gemini assistant, and Google Calendar integrations cannot run on Pages. A separate browser-only demo is provided in `docs/`; its sample tasks, events, and conversations are saved only in the visitor’s browser. The Pages landing screen is a visual sign-in preview only: sign-in does not authenticate users, and submitted form values are not sent or saved. Choose **Continue to browser demo** to use the static demo.
 
 To publish it, open the repository’s **Settings → Pages**, choose **GitHub Actions** as the deployment source, and push to `main` or run **Deploy TaskPilot AI demo to GitHub Pages** from the Actions tab. GitHub displays the published URL in **Settings → Pages** and in the workflow deployment environment. The expected project URL is `https://kuntumallalakshmisowjanya.github.io/personal-task-assistance/`.
 
