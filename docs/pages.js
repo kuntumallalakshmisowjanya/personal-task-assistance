@@ -323,16 +323,6 @@
   $('#theme-toggle').addEventListener('click', () => { state.dark = !state.dark; persist(); refresh(); });
   $('#mobile-menu').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
   $('#dismiss-banner').addEventListener('click', () => { state.notice = false; persist(); refresh(); });
-  $('#preview-login').addEventListener('submit', event => {
-    event.preventDefault();
-    event.currentTarget.reset();
-    $('#auth-message').textContent = 'Sign-in is unavailable in this GitHub Pages demo. Your login details were not sent or saved; use the demo button instead.';
-  });
-  $('#enter-demo').addEventListener('click', () => {
-    $('#auth-screen').classList.add('hidden');
-    $('#demo-content').classList.remove('hidden');
-    window.scrollTo({ top: 0 });
-  });
   bindNavigation($('#sidebar'));
   refresh();
 })();
